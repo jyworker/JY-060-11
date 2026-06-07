@@ -1,12 +1,12 @@
 package com.myweb.backend.service.impl.record.addlist;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
-import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.myweb.backend.mapper.RecordMapper;
 import com.myweb.backend.mapper.UserMapper;
 import com.myweb.backend.pojo.Record;
 import com.myweb.backend.pojo.User;
 import com.myweb.backend.service.record.addlist.AddRecordService;
+import com.myweb.backend.service.record.rank.RatingRankService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +18,8 @@ public class AddRecordServiceImpl implements AddRecordService {
     private UserMapper userMapper;
     @Autowired
     private RecordMapper recordMapper;
+    @Autowired
+    private RatingRankService ratingRankService;
 
 
     @Override
@@ -55,6 +57,7 @@ public class AddRecordServiceImpl implements AddRecordService {
             changeRating = -changeRating;
             userMapper.updateById(user);
         }
+        ratingRankService.addOrUpdateUser(user.getId(), user.getUsername(), user.getRating());
         
         Record record = new Record(
                 null, usernameA, usernameB,difficulty, 
